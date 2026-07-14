@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a0f" />
+  <title>Spectrum 500 — Adult Autism Pattern Assessment</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="shell">
+  <section id="homeView" class="view">
+    <div class="hero card">
+      <div>
+        <p class="eyebrow">Adult autism pattern assessment</p>
+        <h1>Spectrum<br><span>500</span></h1>
+        <p class="tagline">500 original, research-informed questions. Twenty focused sections. Built for adults whose autistic traits may be subtle, compensated for, or heavily masked.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="startBtn" class="primary">Start Assessment</button>
+        <button id="resumeBtn" class="secondary hidden">Resume Saved Assessment</button>
+      </div>
+    </div>
+
+    <section class="card intro-grid">
+      <div>
+        <p class="eyebrow">What it predicts</p>
+        <h2>Autism-pattern likelihood and support profile</h2>
+        <p class="muted">The final report estimates the strength and balance of lifelong autistic patterns across social communication, repetitive or focused behavior, sensory processing, masking, developmental history, and functional impact.</p>
+      </div>
+      <div class="metric-grid">
+        <div class="metric"><span>Questions</span><strong>500</strong></div>
+        <div class="metric"><span>Sections</span><strong>20</strong></div>
+        <div class="metric"><span>Per section</span><strong>25</strong></div>
+        <div class="metric"><span>Saved locally</span><strong>Yes</strong></div>
+      </div>
+    </section>
+
+    <section class="card notice">
+      <p class="eyebrow">Read before starting</p>
+      <h2>This is a prediction tool, not a clinical diagnosis.</h2>
+      <p>Autism diagnosis requires developmental history, clinical judgment, and assessment of whether another condition better explains the pattern. This app gives a serious, structured estimate and a report you can take to a qualified clinician. It does not replace one.</p>
+      <label class="checkline"><input id="consentCheck" type="checkbox"> I understand the result is an estimate and I am answering for myself as an adult.</label>
+    </section>
+
+    <section class="card privacy">
+      <div><p class="eyebrow">Privacy</p><h2>Your answers stay on this device.</h2></div>
+      <p class="muted">No account, analytics, server, or upload is used. Clearing site data or pressing Start Over deletes the saved assessment.</p>
+    </section>
+  </section>
+
+  <section id="quizView" class="view hidden">
+    <header class="topbar card">
+      <div>
+        <p class="eyebrow" id="sectionEyebrow">Section 1 of 20</p>
+        <h2 id="sectionTitle">Developmental History</h2>
+      </div>
+      <button id="mapBtn" class="secondary compact">Section Map</button>
+    </header>
+
+    <section class="progress-card card">
+      <div class="progress-row"><span id="questionCounter">Question 1 of 25</span><span id="overallCounter">1 / 500</span></div>
+      <div class="progress"><span id="sectionProgress"></span></div>
+      <div class="progress thin"><span id="overallProgress"></span></div>
+    </section>
+
+    <section class="question-card card">
+      <div class="question-meta">
+        <span id="typeBadge" class="badge">Multiple choice</span>
+        <button id="flagBtn" class="text-btn">Flag for review</button>
+      </div>
+      <h2 id="questionText"></h2>
+      <p id="questionHelp" class="muted"></p>
+      <div id="answerArea" class="answers"></div>
+      <p id="saveStatus" class="save-status">Saved automatically on this device.</p>
+    </section>
+
+    <nav class="nav-card card">
+      <button id="prevBtn" class="secondary">Previous</button>
+      <button id="nextBtn" class="primary">Next</button>
+    </nav>
+  </section>
+
+  <section id="checkpointView" class="view hidden">
+    <section class="card checkpoint">
+      <p class="eyebrow" id="checkpointEyebrow">Section complete</p>
+      <h1 id="checkpointScore">0</h1>
+      <h2 id="checkpointTitle">Developmental History</h2>
+      <p id="checkpointText" class="tagline"></p>
+      <div id="checkpointBar" class="domain-bar"><span></span></div>
+      <div class="checkpoint-actions">
+        <button id="reviewSectionBtn" class="secondary">Review Section</button>
+        <button id="continueBtn" class="primary">Continue</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="resultsView" class="view hidden">
+    <section class="hero card results-hero">
+      <div>
+        <p class="eyebrow">Completed assessment</p>
+        <h1 id="finalScore">0</h1>
+        <h2 id="finalBand">Result band</h2>
+        <p id="finalSummary" class="tagline"></p>
+      </div>
+      <div class="result-actions">
+        <button id="downloadBtn" class="primary">Download Report</button>
+        <button id="printBtn" class="secondary">Print / Save PDF</button>
+      </div>
+    </section>
+
+    <section class="card criteria-grid">
+      <div class="result-metric"><span>Social communication</span><strong id="socialScore">0</strong></div>
+      <div class="result-metric"><span>Repetition + sensory</span><strong id="rrbScore">0</strong></div>
+      <div class="result-metric"><span>Developmental evidence</span><strong id="devScore">0</strong></div>
+      <div class="result-metric"><span>Functional impact</span><strong id="impactScore">0</strong></div>
+      <div class="result-metric"><span>Masking / compensation</span><strong id="maskScore">0</strong></div>
+      <div class="result-metric"><span>Estimated support profile</span><strong id="supportLevel">—</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><div><p class="eyebrow">Domain profile</p><h2>All 20 sections</h2></div></div>
+      <div id="domainResults" class="domain-results"></div>
+    </section>
+
+    <section class="card interpretation">
+      <p class="eyebrow">Interpretation</p>
+      <h2 id="interpretTitle"></h2>
+      <div id="interpretBody"></div>
+    </section>
+
+    <section class="card overlap-card">
+      <p class="eyebrow">Overlap check</p>
+      <h2>Alternative or co-occurring explanations</h2>
+      <p class="muted">These flags do not cancel an autism pattern. They show where ADHD, anxiety, OCD, trauma, mood, sleep, or other conditions may need separate assessment.</p>
+      <div id="overlapFlags"></div>
+    </section>
+
+    <section class="card disclaimer">
+      <p class="eyebrow">Clinical limit</p>
+      <p>Do not use this result to deny or grant services, make employment decisions, change medication, or diagnose another person. A qualified clinician should review developmental history, current functioning, differential diagnoses, and—when available—collateral information from someone who knew you early in life.</p>
+    </section>
+
+    <section class="card footer-actions">
+      <button id="sourcesBtn" class="secondary">Research Basis</button>
+      <button id="startOverBtn" class="secondary danger">Start Over and Delete Answers</button>
+    </section>
+  </section>
+</main>
+
+<dialog id="mapDialog">
+  <div class="dialog-head"><div><p class="eyebrow">Assessment index</p><h2>20 sections</h2></div><button id="closeMapBtn" class="secondary compact">Close</button></div>
+  <div id="sectionMap" class="section-map"></div>
+</dialog>
+
+<dialog id="sourcesDialog">
+  <div class="dialog-head"><div><p class="eyebrow">Research basis</p><h2>How the assessment was built</h2></div><button id="closeSourcesBtn" class="secondary compact">Close</button></div>
+  <div class="source-copy">
+    <p>Questions use original wording and were organized around adult autism diagnostic criteria, adult screening research, masking research, sensory and repetitive-behavior research, alexithymia, autistic burnout, and lived-experience themes. No published questionnaire was copied.</p>
+    <p>The scoring model is a transparent research-informed prototype. It has not been prospectively validated against a clinician-diagnosed sample, so its numeric result is an estimate rather than a medical test result.</p>
+    <p><a href="SOURCES.md" target="_blank" rel="noopener">Open the full source list and scoring notes</a></p>
+  </div>
+</dialog>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
